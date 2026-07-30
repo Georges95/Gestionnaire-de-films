@@ -1,7 +1,11 @@
+import Header from "./components/Header";
+import MovieList from "./components/MovieList";
+
 function App() {
   return (
     <>
-      <h1>🎬 Movie Manager</h1>
+      <Header />
+      <MovieList />
     </>
   );
 }
