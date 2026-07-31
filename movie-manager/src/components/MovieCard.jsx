@@ -1,9 +1,9 @@
-function MovieCard() {
+function MovieCard(props) {
   return (
     <div>
-      <h2>Inception</h2>
-      <p>⭐ 5/5</p>
-      <p>Vu : Oui</p>
+      <h2>{props.title}</h2>
+      <p>⭐ {props.rating}/5</p>
+      <p>Vu : {props.seen ? "Oui" : "Non"}</p>
     </div>
   );
 }
