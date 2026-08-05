@@ -1,22 +1,9 @@
 import { useState } from "react";
 import Header from "./components/Header";
-import MovieList from "./components/MovieList";
 import MovieForm from "./components/MovieForm";
+import MovieList from "./components/MovieList";
 
 function App() {
-  
-  const addMovie = (title, rating) => {
-  const newMovie = {
-    id: Date.now(),
-    title,
-    rating,
-    seen: false,
-  };
-
-  setMovies([...movies, newMovie]);
-};
-
-
   const [movies, setMovies] = useState([
     {
       id: 1,
@@ -38,11 +25,33 @@ function App() {
     },
   ]);
 
+  // Ajoute un nouveau film
+  const addMovie = (title, rating) => {
+    const newMovie = {
+      id: Date.now(),
+      title,
+      rating,
+      seen: false,
+    };
+
+    setMovies([...movies, newMovie]);
+  };
+
+  // Supprime un film
+  const deleteMovie = (id) => {
+    setMovies(movies.filter((movie) => movie.id !== id));
+  };
+
   return (
     <>
       <Header />
-      <MovieForm />
-      <MovieList movies={movies} />
+
+      <MovieForm addMovie={addMovie} />
+
+      <MovieList
+        movies={movies}
+        deleteMovie={deleteMovie}
+      />
     </>
   );
 }
