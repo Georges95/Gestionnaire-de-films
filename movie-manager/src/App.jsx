@@ -25,7 +25,6 @@ function App() {
     },
   ]);
 
-  // Ajoute un nouveau film
   const addMovie = (title, rating) => {
     const newMovie = {
       id: Date.now(),
@@ -37,9 +36,23 @@ function App() {
     setMovies([...movies, newMovie]);
   };
 
-  // Supprime un film
   const deleteMovie = (id) => {
     setMovies(movies.filter((movie) => movie.id !== id));
+  };
+
+  const toggleSeen = (id) => {
+    const updatedMovies = movies.map((movie) => {
+      if (movie.id === id) {
+        return {
+          ...movie,
+          seen: !movie.seen,
+        };
+      }
+
+      return movie;
+    });
+
+    setMovies(updatedMovies);
   };
 
   return (
@@ -51,6 +64,7 @@ function App() {
       <MovieList
         movies={movies}
         deleteMovie={deleteMovie}
+        toggleSeen={toggleSeen}
       />
     </>
   );

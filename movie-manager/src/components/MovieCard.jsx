@@ -4,6 +4,7 @@ function MovieCard({
   rating,
   seen,
   deleteMovie,
+  toggleSeen,
 }) {
   return (
     <div>
@@ -12,6 +13,10 @@ function MovieCard({
       <p>⭐ {rating}/5</p>
 
       <p>Vu : {seen ? "Oui" : "Non"}</p>
+
+      <button onClick={() => toggleSeen(id)}>
+        {seen ? "Marquer comme non vu" : "Marquer comme vu"}
+      </button>
 
       <button onClick={() => deleteMovie(id)}>
         Supprimer
