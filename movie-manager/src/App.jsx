@@ -1,6 +1,8 @@
 import { useState } from "react";
+
 import Header from "./components/Header";
 import MovieForm from "./components/MovieForm";
+import SearchBar from "./components/SearchBar";
 import MovieList from "./components/MovieList";
 
 function App() {
@@ -25,6 +27,8 @@ function App() {
     },
   ]);
 
+  const [search, setSearch] = useState("");
+
   const addMovie = (title, rating) => {
     const newMovie = {
       id: Date.now(),
@@ -37,7 +41,9 @@ function App() {
   };
 
   const deleteMovie = (id) => {
-    setMovies(movies.filter((movie) => movie.id !== id));
+    setMovies(
+      movies.filter((movie) => movie.id !== id)
+    );
   };
 
   const toggleSeen = (id) => {
@@ -55,14 +61,26 @@ function App() {
     setMovies(updatedMovies);
   };
 
+  const handleSearch = (value) => {
+    setSearch(value);
+  };
+
+  const filteredMovies = movies.filter((movie) =>
+    movie.title
+      .toLowerCase()
+      .includes(search.toLowerCase())
+  );
+
   return (
     <>
       <Header />
 
       <MovieForm addMovie={addMovie} />
 
+      <SearchBar onSearch={handleSearch} />
+
       <MovieList
-        movies={movies}
+        movies={filteredMovies}
         deleteMovie={deleteMovie}
         toggleSeen={toggleSeen}
       />
